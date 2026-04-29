@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hey Himani! 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sky:#7dd3fc;--sun:#fbbf24;--grass:#4ade80;--coral:#f87171;
+  --purple:#a78bfa;--peach:#fb923c;--teal:#2dd4bf;
+  --text:#1e3a2f;--card:#ffffffdd;
+}
+body{
+  font-family:'Nunito',sans-serif;
+  background:linear-gradient(160deg,#e0f2fe 0%,#dcfce7 50%,#fef9c3 100%);
+  min-height:100vh;overflow-x:hidden;cursor:none;
+}
+#cur{position:fixed;width:18px;height:18px;border-radius:50%;background:var(--coral);
+  pointer-events:none;z-index:9999;transform:translate(-50%,-50%);
+  transition:transform .08s,background .2s;mix-blend-mode:multiply;}
+#cur.pop{transform:translate(-50%,-50%) scale(2);}
+.dot{position:fixed;border-radius:50%;background:#fff;pointer-events:none;
+  animation:blink 3s infinite alternate;}
+@keyframes blink{from{opacity:.15}to{opacity:.9}}
+.pop{position:fixed;pointer-events:none;font-size:22px;
+  animation:rise 2.5s ease-in forwards;z-index:9990;}
+@keyframes rise{
+  0%{opacity:1;transform:translateY(0) scale(1) rotate(0deg);}
+  100%{opacity:0;transform:translateY(-260px) scale(1.3) rotate(40deg);}
+}
+header{text-align:center;padding:3.5rem 1rem 1.5rem;}
+.bounce{display:inline-block;animation:jello 2s infinite;}
+@keyframes jello{
+  0%,100%{transform:skewX(0) skewY(0)}
+  30%{transform:skewX(-6deg) skewY(-2deg)}
+  60%{transform:skewX(4deg) skewY(1deg)}
+}
+h1{font-family:'Fredoka One',cursive;font-size:clamp(2.4rem,7vw,4.2rem);
+  color:var(--text);letter-spacing:.03em;
+  text-shadow:4px 4px 0 #fbbf24,8px 8px 0 #4ade80;
+  animation:popIn .7s cubic-bezier(.34,1.56,.64,1) both;}
+.sub{font-size:1.1rem;font-weight:700;color:#166534;margin-top:.4rem;
+  animation:popIn .9s cubic-bezier(.34,1.56,.64,1) .15s both;}
+@keyframes popIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+main{max-width:880px;margin:0 auto;padding:1rem 1.4rem 4rem;display:grid;gap:1.4rem;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;}
+@media(max-width:540px){.two{grid-template-columns:1fr;}}
+.card{background:var(--card);backdrop-filter:blur(12px);
+  border-radius:22px;padding:1.6rem;
+  border:2.5px solid rgba(74,222,128,.3);
+  box-shadow:0 6px 28px rgba(100,200,120,.15);
+  animation:slideUp .6s cubic-bezier(.34,1.56,.64,1) both;
+  transition:transform .25s,box-shadow .25s;}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(100,200,120,.25);}
+@keyframes slideUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+.card-title{font-family:'Fredoka One',cursive;font-size:1.35rem;
+  color:var(--text);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+.btn{background:linear-gradient(135deg,var(--coral),var(--peach));
+  color:#fff;border:none;border-radius:50px;
+  padding:.65rem 1.8rem;font-family:'Nunito',sans-serif;
+  font-size:1rem;font-weight:800;cursor:pointer;
+  box-shadow:0 4px 14px rgba(248,113,113,.4);
+  transition:transform .2s,box-shadow .2s;}
+.btn:hover{transform:scale(1.07);box-shadow:0 6px 18px rgba(251,146,60,.45);}
+.btn:active{transform:scale(.95);}
+.btn.green{background:linear-gradient(135deg,var(--grass),var(--teal));}
+.btn.purple{background:linear-gradient(135deg,var(--purple),var(--sky));}
+.btn.yellow{background:linear-gradient(135deg,#fbbf24,#fb923c);}
+
+/* JOKE */
+#joke-box{font-size:1.05rem;font-weight:700;color:#166534;
+  background:linear-gradient(135deg,#dcfce7,#d1fae5);
+  border-radius:14px;padding:1.1rem 1.4rem;margin-bottom:1rem;
+  min-height:80px;display:flex;align-items:center;
+  justify-content:center;text-align:center;line-height:1.6;transition:opacity .35s;}
+#punchline{display:none;margin-top:.6rem;font-size:1rem;font-weight:800;color:var(--coral);}
+
+/* MOOD */
+.mood-row{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;}
+.mood-btn{flex:1;min-width:58px;background:#fff;
+  border:2.5px solid #bbf7d0;border-radius:14px;
+  padding:.7rem .3rem;font-size:1.8rem;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:.25rem;
+  transition:transform .2s,background .2s,border-color .2s;font-family:'Nunito',sans-serif;}
+.mood-btn .lbl{font-size:.72rem;font-weight:800;color:#166534;}
+.mood-btn:hover{transform:scale(1.12) rotate(-4deg);background:#dcfce7;border-color:var(--grass);}
+.mood-btn.on{background:#dcfce7;border-color:var(--teal);transform:scale(1.12);}
+#mood-msg{margin-top:.9rem;text-align:center;font-size:.95rem;
+  font-weight:700;color:#166534;min-height:24px;transition:opacity .3s;}
+
+/* TRIVIA */
+#q-text{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:1rem;line-height:1.5;}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.8rem;}
+.opt{background:#f0fdf4;border:2px solid #86efac;border-radius:12px;
+  padding:.6rem .9rem;font-size:.88rem;font-weight:700;
+  color:#166534;cursor:pointer;transition:background .2s,border-color .2s,transform .1s;text-align:center;}
+.opt:hover{background:#dcfce7;border-color:var(--grass);transform:scale(1.03);}
+.opt.correct{background:#bbf7d0;border-color:#22c55e;color:#14532d;}
+.opt.wrong{background:#fee2e2;border-color:#f87171;color:#7f1d1d;}
+.opt.disabled{pointer-events:none;opacity:.65;}
+#trivia-result{font-size:.9rem;font-weight:800;min-height:22px;text-align:center;}
+#score-line{font-size:.85rem;font-weight:700;color:#166534;text-align:right;margin-bottom:.5rem;}
+
+/* ACTIVITY */
+#activity-box{font-size:1rem;font-weight:700;color:#1e3a2f;
+  background:linear-gradient(135deg,#fef9c3,#fde68a);
+  border-radius:14px;padding:1.1rem 1.4rem;margin-bottom:1rem;
+  min-height:72px;display:flex;align-items:center;
+  text-align:center;justify-content:center;line-height:1.6;transition:opacity .3s;}
+
+/* DOODLE */
+#doodle-wrap{border-radius:16px;overflow:hidden;border:3px dashed #86efac;touch-action:none;}
+#doodle{width:100%;height:180px;display:block;background:#fff;cursor:crosshair;}
+.doodle-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem;}
+.color-btn{width:28px;height:28px;border-radius:50%;border:3px solid transparent;
+  cursor:pointer;transition:transform .15s;flex-shrink:0;}
+.color-btn:hover,.color-btn.picked{transform:scale(1.28);border-color:#1e3a2f;}
+
+/* TICKER */
+.ticker-wrap{overflow:hidden;padding:.6rem 0;
+  margin:0 -1.6rem;border-top:2px dashed #86efac;border-bottom:2px dashed #86efac;}
+.ticker-inner{display:flex;width:max-content;animation:scroll 22s linear infinite;}
+.ticker-inner span{font-weight:800;color:var(--text);font-size:.9rem;padding:0 2rem;}
+.ticker-inner span::before{content:"🎉 ";}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SNAKE GAME ── */
+#snake-area{display:flex;flex-direction:column;align-items:center;gap:.8rem;}
+#snake-canvas{border-radius:12px;border:3px solid #86efac;background:#f0fdf4;display:block;}
+#snake-info{display:flex;justify-content:space-between;width:100%;font-size:.9rem;font-weight:800;color:#166534;}
+#snake-msg{font-size:.95rem;font-weight:800;color:var(--coral);min-height:22px;text-align:center;}
+.arrow-pad{display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(2,40px);gap:4px;margin-top:.3rem;}
+.arrow-pad button{width:40px;height:40px;border-radius:10px;border:2px solid #86efac;
+  background:#dcfce7;font-size:1.1rem;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;
+  transition:background .15s,transform .1s;display:flex;align-items:center;justify-content:center;}
+.arrow-pad button:hover{background:#bbf7d0;transform:scale(1.1);}
+.arrow-pad button:active{transform:scale(.9);}
+
+/* ── WORD SCRAMBLE ── */
+#scramble-word{font-family:'Fredoka One',cursive;font-size:2.2rem;
+  color:var(--text);text-align:center;letter-spacing:.25em;
+  background:linear-gradient(135deg,#fef9c3,#fde68a);
+  border-radius:14px;padding:.8rem 1rem;margin-bottom:.8rem;
+  animation:pulse 1.5s ease-in-out infinite alternate;}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.03)}}
+#scramble-input{width:100%;padding:.6rem 1rem;font-size:1rem;font-weight:700;
+  font-family:'Nunito',sans-serif;border:2.5px solid #86efac;border-radius:12px;
+  outline:none;text-align:center;text-transform:uppercase;color:var(--text);margin-bottom:.7rem;}
+#scramble-input:focus{border-color:var(--teal);}
+#scramble-hint{font-size:.85rem;font-weight:700;color:#6b7280;text-align:center;margin-bottom:.5rem;min-height:20px;}
+#scramble-result{font-size:.95rem;font-weight:800;text-align:center;min-height:22px;}
+#scramble-stats{font-size:.85rem;font-weight:700;color:#166534;text-align:right;margin-bottom:.5rem;}
+
+footer{text-align:center;padding:1.8rem;font-size:.85rem;font-weight:700;color:#166534;}
+
+/* ── BIRTHDAY COUNTDOWN ── */
+#bday-card{background:linear-gradient(135deg,#fdf2f8,#fce7f3);border-color:rgba(244,114,182,.35);}
+#bday-card .card-title{color:#9d174d;}
+.bday-units{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin:.8rem 0;}
+.bday-unit{background:#fff;border-radius:16px;padding:.7rem 1.1rem;min-width:64px;
+  text-align:center;box-shadow:0 4px 14px rgba(244,114,182,.2);border:2px solid #fbcfe8;}
+.bday-num{font-family:'Fredoka One',cursive;font-size:2rem;color:#db2777;line-height:1;}
+.bday-lbl{font-size:.7rem;font-weight:800;color:#9d174d;letter-spacing:.05em;}
+#bday-msg{text-align:center;font-size:1rem;font-weight:700;color:#9d174d;min-height:24px;}
+.bday-wish{display:none;text-align:center;padding:1.2rem .5rem;}
+.bday-wish .wish-title{font-family:'Fredoka One',cursive;font-size:2rem;color:#db2777;
+  text-shadow:3px 3px 0 #fbbf24;animation:jello 2s infinite;}
+.bday-wish .wish-sub{font-size:1rem;font-weight:700;color:#9d174d;margin-top:.5rem;line-height:1.6;}
+.confetti-btn{background:linear-gradient(135deg,#f472b6,#fb923c);
+  color:#fff;border:none;border-radius:50px;padding:.6rem 1.6rem;
+  font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:800;
+  cursor:pointer;margin-top:.8rem;box-shadow:0 4px 14px rgba(244,114,182,.4);
+  transition:transform .2s;}
+.confetti-btn:hover{transform:scale(1.07);}
+
+</style>
+</head>
+<body>
+<div id="cur"></div>
+
+<script>
+for(let i=0;i<28;i++){
+  const d=document.createElement('div');d.className='dot';
+  const s=2+Math.random()*5;
+  d.style.cssText=`width:${s}px;height:${s}px;top:${Math.random()*100}vh;left:${Math.random()*100}vw;animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*3}s`;
+  document.body.appendChild(d);
+}
+</script>
+
+<header>
+  <span class="bounce" style="font-size:3.2rem">🎊</span>
+  <h1>Hey Himani! 🎉</h1>
+  <p class="sub">Your personal fun zone — no boring allowed 😄</p>
+</header>
+
+<main>
+
+  <!-- Ticker -->
+  <div class="card" style="padding:0;overflow:hidden;">
+    <div class="ticker-wrap"><div class="ticker-inner" id="ticker"></div></div>
+  </div>
+
+  <!-- Joke Machine -->
+  <div class="card">
+    <div class="card-title"><span>😂</span> Joke Machine</div>
+    <div id="joke-box">
+      <div>
+        <div id="setup">Hit the button to hear a joke!</div>
+        <div id="punchline"></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn" onclick="showSetup()">Tell me a joke 😄</button>
+      <button class="btn green" id="reveal-btn" onclick="revealPunch()" style="display:none;">Punchline! 👀</button>
+    </div>
+  </div>
+
+  <!-- Mood + Activity -->
+  <div class="two">
+    <div class="card">
+      <div class="card-title"><span>🌡️</span> Mood Meter</div>
+      <div class="mood-row" id="mood-row"></div>
+      <div id="mood-msg"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>🎲</span> Bored? Try This!</div>
+      <div id="activity-box">Click below to get a random fun activity!</div>
+      <div style="text-align:center;">
+        <button class="btn purple" onclick="newActivity()">Spin the wheel 🎰</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Riddles -->
+  <div class="card">
+    <div class="card-title"><span>🧩</span> Riddle Me This!</div>
+    <div id="score-line">Solved: 0 / 0</div>
+    <div id="q-text"></div>
+    <div id="opt-grid"></div>
+    <input id="riddle-input" type="text" placeholder="Type your answer here..." autocomplete="off" autocorrect="off" spellcheck="false"
+      style="width:100%;padding:.6rem 1rem;font-size:1rem;font-weight:700;font-family:'Nunito',sans-serif;
+      border:2.5px solid #86efac;border-radius:12px;outline:none;text-align:center;color:var(--text);margin-bottom:.7rem;display:none;"/>
+    <div id="trivia-result"></div>
+    <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem;">
+      <button class="btn green" id="check-btn" onclick="checkRiddle()" style="display:none;">Check ✅</button>
+      <button class="btn yellow" id="hint-btn" onclick="revealAnswer()" style="display:none;">Reveal Answer 💡</button>
+      <button class="btn green" id="next-btn" onclick="loadQ()" style="display:none;">Next Riddle ➡️</button>
+    </div>
+  </div>
+
+  <!-- SNAKE GAME -->
+  <div class="card">
+    <div class="card-title"><span>🐍</span> Snake Game</div>
+    <div id="snake-area">
+      <div id="snake-info">
+        <span>Score: <b id="snake-score">0</b></span>
+        <span>Best: <b id="snake-best">0</b></span>
+      </div>
+      <canvas id="snake-canvas" width="300" height="300"></canvas>
+      <div id="snake-msg">Press Start to play!</div>
+      <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn green" id="snake-start-btn" onclick="startSnake()">Start 🐍</button>
+      </div>
+      <div class="arrow-pad" id="arrow-pad">
+        <div></div>
+        <button onclick="snakeDir('UP')">▲</button>
+        <div></div>
+        <button onclick="snakeDir('LEFT')">◀</button>
+        <button onclick="snakeDir('DOWN')">▼</button>
+        <button onclick="snakeDir('RIGHT')">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORD SCRAMBLE -->
+  <div class="card">
+    <div class="card-title"><span>🔤</span> Word Scramble</div>
+    <div id="scramble-stats">Solved: <b id="sc-solved">0</b> &nbsp;|&nbsp; Skipped: <b id="sc-skipped">0</b></div>
+    <div id="scramble-word">?????</div>
+    <div id="scramble-hint"></div>
+    <input id="scramble-input" type="text" placeholder="Type your answer here..." maxlength="12" autocomplete="off" autocorrect="off" spellcheck="false"/>
+    <div id="scramble-result"></div>
+    <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:.6rem;">
+      <button class="btn green" onclick="checkScramble()">Check ✅</button>
+      <button class="btn yellow" onclick="showHint()">Hint 💡</button>
+      <button class="btn purple" onclick="nextScramble(true)">Skip ⏭️</button>
+    </div>
+  </div>
+
+  <!-- Birthday Countdown -->
+  <div class="card" id="bday-card">
+    <div class="card-title"><span>🎂</span> Himani's Birthday Countdown</div>
+    <div id="bday-countdown-wrap">
+      <div class="bday-units">
+        <div class="bday-unit"><div class="bday-num" id="bd-days">--</div><div class="bday-lbl">DAYS</div></div>
+        <div class="bday-unit"><div class="bday-num" id="bd-hours">--</div><div class="bday-lbl">HOURS</div></div>
+        <div class="bday-unit"><div class="bday-num" id="bd-mins">--</div><div class="bday-lbl">MINS</div></div>
+        <div class="bday-unit"><div class="bday-num" id="bd-secs">--</div><div class="bday-lbl">SECS</div></div>
+      </div>
+      <div id="bday-msg">🎉 Set Himani's birthday below!</div>
+      <div style="display:flex;align-items:center;gap:.7rem;justify-content:center;margin-top:.9rem;flex-wrap:wrap;">
+        <label style="font-weight:800;color:#9d174d;font-size:.9rem;">Birthday:</label>
+        <input type="date" id="bday-input" style="padding:.5rem .9rem;border-radius:12px;border:2.5px solid #fbcfe8;font-family:'Nunito',sans-serif;font-weight:700;color:#9d174d;outline:none;font-size:.95rem;" />
+        <button class="confetti-btn" onclick="setBday()">Set 🎀</button>
+      </div>
+    </div>
+    <div class="bday-wish" id="bday-wish">
+      <div class="wish-title">🎉 Happy Birthday, Himani! 🎂</div>
+      <div class="wish-sub">
+        Wishing you a day as bright and beautiful as you are! 🌟<br>
+        May this year bring you endless joy, laughter, and all the love<br>
+        you totally deserve. You're one in a million! 💖✨🥳
+      </div>
+      <button class="confetti-btn" onclick="launchConfetti()">🎊 Celebrate!</button>
+    </div>
+  </div>
+
+  <!-- Doodle -->
+  <div class="card">
+    <div class="card-title"><span>🎨</span> Doodle Board</div>
+    <div class="doodle-bar">
+      <div id="color-palette" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+      <input type="range" id="brush-size" min="2" max="30" value="6" style="flex:1;min-width:80px;" title="Brush size"/>
+      <button class="btn" style="font-size:.8rem;padding:.4rem 1rem;" onclick="clearDoodle()">Clear 🗑️</button>
+    </div>
+    <div id="doodle-wrap"><canvas id="doodle"></canvas></div>
+  </div>
+
+</main>
+
+<footer>Made for Himani — because great friends deserve great things 🎊</footer>
+
+<script>
+// ── Cursor ────────────────────────────────────
+const cur=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+document.addEventListener('mousedown',()=>cur.classList.add('pop'));
+document.addEventListener('mouseup',()=>cur.classList.remove('pop'));
+
+// ── Pop emojis ────────────────────────────────
+const pops=['🎉','⭐','🎊','🌟','🔥','😂','🎈','🏆','😎','✅'];
+document.addEventListener('click',e=>{
+  for(let i=0;i<3;i++){
+    const p=document.createElement('div');p.className='pop';
+    p.textContent=pops[Math.floor(Math.random()*pops.length)];
+    p.style.left=(e.clientX+(Math.random()-.5)*30)+'px';
+    p.style.top=e.clientY+'px';p.style.animationDelay=(i*.1)+'s';
+    document.body.appendChild(p);setTimeout(()=>p.remove(),2700);
+  }
+});
+
+// ── Ticker ────────────────────────────────────
+const ticks=['Himani mode ON','Zero boring today','Main character energy',
+  'Snack time is always valid','Winning at life','Your playlist slaps',
+  'Himani showed up — legend','Nap after this','Friend goals unlocked','Chaos? Controlled chaos'];
+const tEl=document.getElementById('ticker');
+[...ticks,...ticks].forEach(t=>{const s=document.createElement('span');s.textContent=t;tEl.appendChild(s);});
+
+// ── Jokes ─────────────────────────────────────
+const jokes=[
+  {s:"Why don't scientists trust atoms?",p:"Because they make up everything! ⚗️"},
+  {s:"What do you call a fish without eyes?",p:"A fsh! 🐟"},
+  {s:"Why did the scarecrow win an award?",p:"He was outstanding in his field! 🌾"},
+  {s:"I told my computer I needed a break...",p:"Now it won't stop sending me Kit-Kat ads 🍫"},
+  {s:"Why can't you give Elsa a balloon?",p:"She'll let it go! 🎈"},
+  {s:"What do you call cheese that isn't yours?",p:"Nacho cheese! 🧀"},
+  {s:"Why did the bicycle fall over?",p:"It was two-tired! 🚲"},
+  {s:"What did one wall say to the other?",p:"I'll meet you at the corner! 🏠"},
+  {s:"Why did the math book look stressed?",p:"It had too many problems! 📖"},
+  {s:"What do you call a sleeping dinosaur?",p:"A dino-snore! 🦕"},
+];
+let jIdx=-1,punchShown=false;
+function showSetup(){
+  punchShown=false;
+  let i;do{i=Math.floor(Math.random()*jokes.length);}while(i===jIdx);jIdx=i;
+  const s=document.getElementById('setup'),p=document.getElementById('punchline'),rb=document.getElementById('reveal-btn');
+  s.style.opacity=0;p.style.display='none';rb.style.display='none';
+  setTimeout(()=>{s.textContent=jokes[i].s;s.style.opacity=1;rb.style.display='inline-block';},300);
+}
+function revealPunch(){
+  if(punchShown)return;punchShown=true;
+  const p=document.getElementById('punchline');
+  p.style.display='block';p.style.opacity=0;p.textContent=jokes[jIdx].p;
+  setTimeout(()=>p.style.opacity=1,50);
+  document.getElementById('reveal-btn').style.display='none';
+}
+document.getElementById('setup').style.transition='opacity .3s';
+document.getElementById('punchline').style.transition='opacity .3s';
+
+// ── Mood ──────────────────────────────────────
+const moods=[
+  {e:'😴',l:'Sleepy',m:'Nap time is valid science. Rest up! 💤'},
+  {e:'😄',l:'Happy',m:'That energy is contagious — keep it going! 🔥'},
+  {e:'😤',l:'Grumpy',m:'Totally valid. Snacks + music = instant fix 🍕'},
+  {e:'🤪',l:'Hyper',m:'LETS GOOOO! Maximum chaos mode activated ⚡'},
+  {e:'😐',l:'Meh',m:'Meh is a perfectly acceptable human state 🪨'},
+  {e:'🤩',l:'Excited',m:'Something good is definitely coming your way! 🎊'},
+];
+const mRow=document.getElementById('mood-row'),mMsg=document.getElementById('mood-msg');
+moods.forEach(m=>{
+  const b=document.createElement('button');b.className='mood-btn';
+  b.innerHTML=`${m.e}<span class="lbl">${m.l}</span>`;
+  b.onclick=()=>{
+    document.querySelectorAll('.mood-btn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');mMsg.style.opacity=0;
+    setTimeout(()=>{mMsg.textContent=m.m;mMsg.style.opacity=1;},220);
+  };
+  mRow.appendChild(b);
+});
+
+// ── Activity ──────────────────────────────────
+const acts=[
+  "🎵 Make a playlist of songs that match your current mood",
+  "📸 Take 10 random photos around your room right now",
+  "🤸 Do 10 jumping jacks — you'll feel instantly better",
+  "🎬 Find the funniest YouTube video you can in 2 minutes",
+  "🎲 Open a random Wikipedia article and learn something weird",
+  "📓 Write 3 things that made you laugh this week",
+  "🧋 Invent a new drink using whatever's in your fridge",
+  "🎮 Speed-run any mobile game for 5 minutes",
+  "🪴 Talk to a plant. Seriously, they love it",
+  "📦 Reorganize one small drawer — weirdly satisfying",
+  "🍕 Try a weird pizza topping combo and rate it",
+  "🃏 Play Solitaire — criminally underrated game",
+];
+let lastA=-1;
+const aBox=document.getElementById('activity-box');
+aBox.style.transition='opacity .3s';
+function newActivity(){
+  let i;do{i=Math.floor(Math.random()*acts.length);}while(i===lastA);lastA=i;
+  aBox.style.opacity=0;setTimeout(()=>{aBox.textContent=acts[i];aBox.style.opacity=1;},280);
+}
+
+// ── Riddles ────────────────────────────────────
+const qs=[
+  {q:"I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?",a:"echo",display:"An Echo"},
+  {q:"The more you take, the more you leave behind. What am I?",a:"footsteps",display:"Footsteps"},
+  {q:"I have cities, but no houses live there. I have mountains, but no trees grow there. I have water, but no fish swim there. What am I?",a:"map",display:"A Map"},
+  {q:"I get shorter as I get older. What am I?",a:"candle",display:"A Candle"},
+  {q:"I have hands but I can't clap. What am I?",a:"clock",display:"A Clock"},
+  {q:"What has keys but no locks, space but no room, and you can enter but can't go inside?",a:"keyboard",display:"A Keyboard"},
+  {q:"I'm light as a feather, but even the strongest person can't hold me for more than 5 minutes. What am I?",a:"breath",display:"Breath"},
+  {q:"What comes once in a minute, twice in a moment, but never in a thousand years?",a:"m",display:"The letter M"},
+  {q:"I have a head and a tail, but no body. What am I?",a:"coin",display:"A Coin"},
+  {q:"What has many teeth but can't bite?",a:"comb",display:"A Comb"},
+  {q:"The more you have of it, the less you see. What is it?",a:"darkness",display:"Darkness"},
+  {q:"I go up but never come down. What am I?",a:"age",display:"Age"},
+];
+let qIdx=0,score=0,total=0,shuffled=[],currentRiddle=null,answerRevealed=false;
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5);}
+function loadQ(){
+  if(!shuffled.length)shuffled=shuffle(qs);
+  if(qIdx>=shuffled.length){qIdx=0;shuffled=shuffle(qs);}
+  currentRiddle=shuffled[qIdx++];
+  answerRevealed=false;
+  document.getElementById('q-text').textContent=currentRiddle.q;
+  document.getElementById('trivia-result').textContent='';
+  document.getElementById('next-btn').style.display='none';
+  document.getElementById('check-btn').style.display='inline-block';
+  document.getElementById('hint-btn').style.display='inline-block';
+  const inp=document.getElementById('riddle-input');
+  inp.style.display='block';inp.value='';inp.focus();
+}
+function checkRiddle(){
+  if(!currentRiddle)return;
+  const ans=document.getElementById('riddle-input').value.trim().toLowerCase();
+  const res=document.getElementById('trivia-result');
+  if(!ans){res.innerHTML='<span style="color:#f59e0b">Type something first! ✏️</span>';return;}
+  total++;
+  document.getElementById('score-line').textContent=`Solved: ${score} / ${total}`;
+  if(ans===currentRiddle.a||currentRiddle.display.toLowerCase().includes(ans)){
+    score++;
+    document.getElementById('score-line').textContent=`Solved: ${score} / ${total}`;
+    res.innerHTML='<span style="color:#15803d">🎉 Brilliant! That\'s correct!</span>';
+  } else {
+    res.innerHTML=`<span style="color:#dc2626">❌ Not quite! The answer is: <b>${currentRiddle.display}</b></span>`;
+  }
+  document.getElementById('check-btn').style.display='none';
+  document.getElementById('hint-btn').style.display='none';
+  document.getElementById('next-btn').style.display='inline-block';
+  document.getElementById('riddle-input').style.display='none';
+}
+function revealAnswer(){
+  if(!currentRiddle||answerRevealed)return;
+  answerRevealed=true;
+  total++;
+  document.getElementById('score-line').textContent=`Solved: ${score} / ${total}`;
+  document.getElementById('trivia-result').innerHTML=`<span style="color:#f59e0b">💡 The answer is: <b>${currentRiddle.display}</b></span>`;
+  document.getElementById('check-btn').style.display='none';
+  document.getElementById('hint-btn').style.display='none';
+  document.getElementById('next-btn').style.display='inline-block';
+  document.getElementById('riddle-input').style.display='none';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const inp=document.getElementById('riddle-input');
+  if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter')checkRiddle();});
+});
+loadQ();
+
+
+// ── SNAKE GAME ────────────────────────────────
+const sc=document.getElementById('snake-canvas');
+const sctx=sc.getContext('2d');
+const CELL=15,COLS=20,ROWS=20;
+sc.width=COLS*CELL;sc.height=ROWS*CELL;
+let snake,dir,nextDir,food,snakeRunning,snakeLoop,snakeScoreVal=0,snakeBest=0;
+
+function startSnake(){
+  snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+  dir={x:1,y:0};nextDir={x:1,y:0};
+  snakeScoreVal=0;document.getElementById('snake-score').textContent=0;
+  document.getElementById('snake-msg').textContent='Use arrows or buttons!';
+  placeFood();snakeRunning=true;
+  clearInterval(snakeLoop);
+  snakeLoop=setInterval(snakeTick,130);
+  document.getElementById('snake-start-btn').textContent='Restart 🔄';
+}
+function placeFood(){
+  let f;
+  do{f={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)};}
+  while(snake.some(s=>s.x===f.x&&s.y===f.y));
+  food=f;
+}
+function snakeDir(d){
+  if(d==='UP'&&dir.y===0)nextDir={x:0,y:-1};
+  if(d==='DOWN'&&dir.y===0)nextDir={x:0,y:1};
+  if(d==='LEFT'&&dir.x===0)nextDir={x:-1,y:0};
+  if(d==='RIGHT'&&dir.x===0)nextDir={x:1,y:0};
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowUp'){e.preventDefault();snakeDir('UP');}
+  if(e.key==='ArrowDown'){e.preventDefault();snakeDir('DOWN');}
+  if(e.key==='ArrowLeft'){e.preventDefault();snakeDir('LEFT');}
+  if(e.key==='ArrowRight'){e.preventDefault();snakeDir('RIGHT');}
+});
+function snakeTick(){
+  dir=nextDir;
+  const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+  if(head.x<0||head.x>=COLS||head.y<0||head.y>=ROWS||snake.some(s=>s.x===head.x&&s.y===head.y)){
+    clearInterval(snakeLoop);snakeRunning=false;
+    if(snakeScoreVal>snakeBest){snakeBest=snakeScoreVal;document.getElementById('snake-best').textContent=snakeBest;}
+    document.getElementById('snake-msg').textContent=`💀 Game Over! Score: ${snakeScoreVal}`;
+    return;
+  }
+  snake.unshift(head);
+  if(head.x===food.x&&head.y===food.y){
+    snakeScoreVal++;document.getElementById('snake-score').textContent=snakeScoreVal;placeFood();
+  } else snake.pop();
+  drawSnake();
+}
+function drawSnake(){
+  sctx.fillStyle='#f0fdf4';sctx.fillRect(0,0,sc.width,sc.height);
+  // grid
+  sctx.strokeStyle='#bbf7d0';sctx.lineWidth=0.5;
+  for(let x=0;x<COLS;x++)for(let y=0;y<ROWS;y++){sctx.strokeRect(x*CELL,y*CELL,CELL,CELL);}
+  // food
+  sctx.fillStyle='#f87171';sctx.beginPath();
+  sctx.arc(food.x*CELL+CELL/2,food.y*CELL+CELL/2,CELL/2-1,0,Math.PI*2);sctx.fill();
+  // snake
+  snake.forEach((s,i)=>{
+    sctx.fillStyle=i===0?'#166534':'#4ade80';
+    sctx.beginPath();sctx.roundRect(s.x*CELL+1,s.y*CELL+1,CELL-2,CELL-2,4);sctx.fill();
+  });
+}
+// initial draw
+sctx.fillStyle='#f0fdf4';sctx.fillRect(0,0,sc.width,sc.height);
+sctx.fillStyle='#166534';sctx.font='bold 14px Nunito';sctx.textAlign='center';
+sctx.fillText('Press Start!',sc.width/2,sc.height/2);
+
+// ── WORD SCRAMBLE ─────────────────────────────
+const wordBank=[
+  {word:'PYTHON',hint:'A programming language 🐍'},
+  {word:'MANGO',hint:'King of fruits 🥭'},
+  {word:'GALAXY',hint:'Our universe has billions of these 🌌'},
+  {word:'JUNGLE',hint:'Dense tropical forest 🌿'},
+  {word:'CASTLE',hint:'Where royalty lives 🏰'},
+  {word:'PLANET',hint:'Earth is one of these 🌍'},
+  {word:'MARKET',hint:'Where you shop 🛒'},
+  {word:'BRIDGE',hint:'Connects two sides 🌉'},
+  {word:'CAMERA',hint:'Click! 📷'},
+  {word:'DRAGON',hint:'Fire-breathing mythical creature 🐉'},
+  {word:'FLOWER',hint:'Blooms in spring 🌸'},
+  {word:'MIRROR',hint:'Reflection time 🪞'},
+  {word:'PUZZLE',hint:'Fit the pieces together 🧩'},
+  {word:'ROCKET',hint:'Goes to space 🚀'},
+  {word:'SUNSET',hint:'End of the day sky 🌅'},
+  {word:'TROPHY',hint:'You win this 🏆'},
+  {word:'VIOLIN',hint:'A string instrument 🎻'},
+  {word:'WALRUS',hint:'Tusked arctic animal 🦭'},
+  {word:'CACTUS',hint:'Desert plant 🌵'},
+  {word:'BREEZE',hint:'Gentle wind 💨'},
+];
+let scWords=shuffle(wordBank),scIdx=0,scSolved=0,scSkipped=0,currentWord='',hintShown=false;
+
+function scrambleWord(w){
+  let a=w.split(''),s;
+  do{s=[...a].sort(()=>Math.random()-.5).join('');}while(s===w);
+  return s;
+}
+function nextScramble(skip=false){
+  if(skip){scSkipped++;document.getElementById('sc-skipped').textContent=scSkipped;}
+  if(scIdx>=scWords.length){scIdx=0;scWords=shuffle(wordBank);}
+  currentWord=scWords[scIdx++].word;
+  hintShown=false;
+  document.getElementById('scramble-word').textContent=scrambleWord(currentWord);
+  document.getElementById('scramble-hint').textContent='';
+  document.getElementById('scramble-result').textContent='';
+  document.getElementById('scramble-input').value='';
+  document.getElementById('scramble-input').focus();
+}
+function showHint(){
+  if(hintShown)return;hintShown=true;
+  const entry=scWords.find(w=>w.word===currentWord)||wordBank.find(w=>w.word===currentWord);
+  document.getElementById('scramble-hint').textContent='Hint: '+(entry?entry.hint:'Think carefully!');
+}
+function checkScramble(){
+  const ans=document.getElementById('scramble-input').value.trim().toUpperCase();
+  const res=document.getElementById('scramble-result');
+  if(!ans){res.innerHTML='<span style="color:#f59e0b">Type something first! ✏️</span>';return;}
+  if(ans===currentWord){
+    scSolved++;document.getElementById('sc-solved').textContent=scSolved;
+    res.innerHTML='<span style="color:#15803d">🎉 Correct! Well done Himani!</span>';
+    setTimeout(()=>nextScramble(),1100);
+  } else {
+    res.innerHTML='<span style="color:#dc2626">❌ Nope! Try again or skip 😄</span>';
+    document.getElementById('scramble-input').value='';
+  }
+}
+document.getElementById('scramble-input').addEventListener('keydown',e=>{if(e.key==='Enter')checkScramble();});
+nextScramble();
+
+// ── BIRTHDAY COUNTDOWN ────────────────────────
+let bdayTarget=null,bdayTimer=null;
+
+// Pre-set birthday to October 4
+(function(){
+  const defaultBday='2000-10-04';
+  let saved=defaultBday;
+  try{ saved=localStorage.getItem('himani_bday')||defaultBday; }catch(e){}
+  document.getElementById('bday-input').value=saved;
+  bdayTarget=buildTarget(saved);
+  startBdayTick();
+})();
+
+function buildTarget(dateStr){
+  // dateStr = "YYYY-MM-DD", pick this year or next year's occurrence
+  const [,m,d]=dateStr.split('-').map(Number);
+  const now=new Date();
+  let t=new Date(now.getFullYear(),m-1,d,0,0,0,0);
+  if(t<=now) t=new Date(now.getFullYear()+1,m-1,d,0,0,0,0);
+  return t;
+}
+
+function setBday(){
+  const val=document.getElementById('bday-input').value;
+  if(!val){document.getElementById('bday-msg').textContent='Please pick a date first! 📅';return;}
+  try{localStorage.setItem('himani_bday',val);}catch(e){}
+  bdayTarget=buildTarget(val);
+  clearInterval(bdayTimer);
+  startBdayTick();
+}
+
+function startBdayTick(){
+  tickBday();
+  bdayTimer=setInterval(tickBday,1000);
+}
+
+function tickBday(){
+  if(!bdayTarget)return;
+  const now=new Date();
+  const diff=bdayTarget-now;
+  if(diff<=0){
+    clearInterval(bdayTimer);
+    showBdayWish();
+    return;
+  }
+  const days=Math.floor(diff/864e5);
+  const hrs=Math.floor((diff%864e5)/36e5);
+  const mins=Math.floor((diff%36e5)/6e4);
+  const secs=Math.floor((diff%6e4)/1e3);
+  document.getElementById('bd-days').textContent=String(days).padStart(2,'0');
+  document.getElementById('bd-hours').textContent=String(hrs).padStart(2,'0');
+  document.getElementById('bd-mins').textContent=String(mins).padStart(2,'0');
+  document.getElementById('bd-secs').textContent=String(secs).padStart(2,'0');
+  const total=Math.ceil(diff/864e5);
+  document.getElementById('bday-msg').textContent=
+    total===1?'🎀 Just 1 more day — the countdown is almost over!':
+    `🎀 ${total} days to go — get ready to celebrate Himani! 🎊`;
+}
+
+function showBdayWish(){
+  document.getElementById('bday-countdown-wrap').style.display='none';
+  document.getElementById('bday-wish').style.display='block';
+  launchConfetti();
+}
+
+function launchConfetti(){
+  const emojis=['🎉','🎊','🎂','🌟','💖','✨','🥳','🎈','🎀','🍰'];
+  for(let i=0;i<40;i++){
+    const p=document.createElement('div');
+    p.style.cssText=`position:fixed;font-size:${18+Math.random()*18}px;
+      left:${Math.random()*100}vw;top:-30px;z-index:9998;
+      animation:bdayFall ${2+Math.random()*3}s ease-in forwards;
+      animation-delay:${Math.random()*1.5}s;pointer-events:none;`;
+    p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),5000);
+  }
+}
+// inject fall keyframe
+(function(){
+  const s=document.createElement('style');
+  s.textContent='@keyframes bdayFall{from{opacity:1;transform:translateY(0) rotate(0deg)}to{opacity:0;transform:translateY(110vh) rotate(720deg)}}';
+  document.head.appendChild(s);
+})();
+
+const canvas=document.getElementById('doodle');
+const ctx=canvas.getContext('2d');
+const dColors=['#f87171','#fb923c','#fbbf24','#4ade80','#2dd4bf','#7dd3fc','#a78bfa','#1e3a2f'];
+let painting=false,drawColor=dColors[0],brushSize=6;
+function resizeCanvas(){canvas.width=canvas.offsetWidth;canvas.height=180;}
+resizeCanvas();window.addEventListener('resize',resizeCanvas);
+const pal=document.getElementById('color-palette');
+dColors.forEach((c,i)=>{
+  const b=document.createElement('div');b.className='color-btn';
+  b.style.background=c;if(i===0)b.classList.add('picked');
+  b.onclick=()=>{drawColor=c;document.querySelectorAll('.color-btn').forEach(x=>x.classList.remove('picked'));b.classList.add('picked');};
+  pal.appendChild(b);
+});
+document.getElementById('brush-size').oninput=e=>brushSize=+e.target.value;
+function getPos(e){
+  const r=canvas.getBoundingClientRect();
+  if(e.touches)return{x:e.touches[0].clientX-r.left,y:e.touches[0].clientY-r.top};
+  return{x:e.clientX-r.left,y:e.clientY-r.top};
+}
+function startDraw(e){painting=true;const p=getPos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);}
+function draw(e){
+  if(!painting)return;e.preventDefault();
+  const p=getPos(e);
+  ctx.lineWidth=brushSize;ctx.lineCap='round';ctx.strokeStyle=drawColor;
+  ctx.lineTo(p.x,p.y);ctx.stroke();ctx.beginPath();ctx.moveTo(p.x,p.y);
+}
+function stopDraw(){painting=false;ctx.beginPath();}
+canvas.addEventListener('mousedown',startDraw);
+canvas.addEventListener('mousemove',draw);
+canvas.addEventListener('mouseup',stopDraw);
+canvas.addEventListener('mouseleave',stopDraw);
+canvas.addEventListener('touchstart',startDraw,{passive:true});
+canvas.addEventListener('touchmove',draw,{passive:false});
+canvas.addEventListener('touchend',stopDraw);
+function clearDoodle(){ctx.clearRect(0,0,canvas.width,canvas.height);}
+</script>
+</body>
+</html>
